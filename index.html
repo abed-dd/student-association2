@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الهيئات الطلابية</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --ink: #132a24;
+      --muted: #526862;
+      --primary: #0f5c49;
+      --primary-dark: #093d30;
+      --accent: #c79a3b;
+      --border: #d7e2de;
+      --danger: #b42318;
+      --ok: #067647;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img, .brand svg {
+      width: 48px; height: 48px; border-radius: 10px;
+      object-fit: cover; background: rgba(255,255,255,.12); padding: 4px;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; }
+    .brand small { display: block; opacity: .85; font-size: .8rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav button, .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    header nav button {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border-color: rgba(255,255,255,.25);
+    }
+    header nav button.active, .btn-primary {
+      background: var(--accent);
+      color: #132a24;
+      border-color: transparent;
+    }
+    .btn-danger { background: #fef3f2; color: var(--danger); border-color: #fecdca; }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 16px 48px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .hero {
+      background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border: none;
+      padding: 28px;
+    }
+    .hero h2 { margin: 0 0 8px; font-size: 1.6rem; }
+    .section { display: none; }
+    .section.active { display: block; }
+    label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: .9rem; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .badge {
+      display: inline-block; padding: 2px 10px; border-radius: 999px;
+      font-size: .78rem; background: #e6f1ed; color: var(--primary-dark); font-weight: 700;
+    }
+    .lost-img {
+      width: 100%; max-height: 200px; object-fit: cover;
+      border-radius: 8px; margin-top: 10px; border: 1px solid var(--border);
+    }
+    .muted { color: var(--muted); font-size: .9rem; }
+    .item-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; background: var(--primary-dark);
+      color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div id="brandLogoBox"></div>
+        <div>
+          <h1 id="brandTitle">الهيئات الطلابية</h1>
+          <small id="brandSubtitle">Student Associations</small>
+        </div>
+      </div>
+      <nav>
+        <button data-tab="home" class="active">الرئيسية</button>
+        <button data-tab="announcements">الإعلانات</button>
+        <button data-tab="problems">المشاكل</button>
+        <button data-tab="suggestions">الاقتراحات</button>
+        <button data-tab="lost">المفقودات</button>
+        <button data-tab="portal" id="portalNavBtn">بوابة الهيئة</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- الرئيسية -->
+    <section id="home" class="section active">
+      <div class="card hero">
+        <h2 id="heroTitle">أهلاً بكم في منصة الهيئة الطلابية</h2>
+        <p id="heroDesc" style="margin:0;opacity:.92">متابعة الإعلانات، طرح المشاكل والاقتراحات، والبحث عن المفقودات.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>من نحن</h3>
+          <p id="aboutText" class="muted"></p>
+        </div>
+        <div class="card">
+          <h3>مهامنا</h3>
+          <p id="missionsText" class="muted"></p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h3 style="margin:0">أحدث الإعلانات</h3>
+          <button class="btn" onclick="switchTab('announcements')">عرض الكل</button>
+        </div>
+        <div id="homeAnnouncements"></div>
+      </div>
+    </section>
+
+    <!-- الإعلانات -->
+    <section id="announcements" class="section">
+      <div class="card">
+        <h2>إعلانات الهيئة الطلابية</h2>
+        <div id="announcementsList"></div>
+      </div>
+    </section>
+
+    <!-- المشاكل -->
+    <section id="problems" class="section">
+      <div class="card">
+        <h2>طرح مشكلة</h2>
+        <form id="problemForm">
+          <label>العنوان</label>
+          <input required name="title" placeholder="مثال: ضعف الإنارة في القاعة 3" />
+          <label>التفاصيل</label>
+          <textarea required name="details" placeholder="اشرح المشكلة باختصار..."></textarea>
+          <label>معلومات تواصل (اختياري)</label>
+          <input name="contact" placeholder="الاسم أو البريد أو الرقم" />
+          <div style="margin-top:12px"><button class="btn btn-primary" type="submit">إرسال المشكلة</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <h3>المشاكل المسجلة</h3>
+        <div id="problemsList"></div>
+      </div>
+    </section>
+
+    <!-- الاقتراحات -->
+    <section id="suggestions" class="section">
+      <div class="card">
+        <h2>طرح اقتراح</h2>
+        <form id="suggestionForm">
+          <label>العنوان</label>
+          <input required name="title" placeholder="مثال: تنظيم جلسة تعريفية للطلاب الجدد" />
+          <label>التفاصيل</label>
+          <textarea required name="details" placeholder="اكتب تفاصيل الاقتراح..."></textarea>
+          <div style="margin-top:12px"><button class="btn btn-primary" type="submit">إرسال الاقتراح</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <h3>الاقتراحات المسجلة</h3>
+        <div id="suggestionsList"></div>
+      </div>
+    </section>
+
+    <!-- المفقودات -->
+    <section id="lost" class="section">
+      <div class="card">
+        <h2>البحث عن المفقودات</h2>
+        <div class="grid">
+          <div>
+            <label>بحث بالكلمات</label>
+            <input id="lostSearch" placeholder="ابحث بالعنوان أو المكان..." />
+          </div>
+          <div>
+            <label>تصفية حسب النوع</label>
+            <select id="lostFilterType"><option value="">كل الأنواع</option></select>
+          </div>
+        </div>
+      </div>
+      <div id="lostList" class="grid"></div>
+    </section>
+
+    <!-- بوابة الهيئة -->
+    <section id="portal" class="section">
+      <div class="card" id="loginCard">
+        <h2>دخول أعضاء الهيئة</h2>
+        <p class="muted">الرمز الافتراضي للتجربة: <code>admin123</code> (يمكن تغييره من الإعدادات بعد الدخول).</p>
+        <input type="password" id="passInput" placeholder="أدخل رمز الدخول" />
+        <div style="margin-top:10px"><button class="btn btn-primary" id="loginBtn">دخول</button></div>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <h2 style="margin:0">الهوية البصرية والنصوص</h2>
+            <div class="row">
+              <button class="btn" id="exportBtn">تصدير JSON</button>
+              <label class="btn" style="margin:0">استعادة JSON <input type="file" id="importFile" accept=".json" class="hidden" /></label>
+              <button class="btn btn-danger" id="logoutBtn">خروج</button>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div>
+              <label>اسم المنصة</label>
+              <input id="cfgTitle" />
+            </div>
+            <div>
+              <label>السطر الفرعي / الإنجليزي</label>
+              <input id="cfgSubtitle" />
+            </div>
+          </div>
+          <label>عنوان الواجهة الرئيسية</label>
+          <input id="cfgHeroTitle" />
+          <label>وصف الواجهة الرئيسية</label>
+          <input id="cfgHeroDesc" />
+          <div class="grid">
+            <div>
+              <label>من نحن</label>
+              <textarea id="cfgAbout"></textarea>
+            </div>
+            <div>
+              <label>مهامنا</label>
+              <textarea id="cfgMissions"></textarea>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div>
+              <label>رفع شعار / لوغو (يُضغط تلقائياً)</label>
+              <input type="file" id="logoUpload" accept="image/*" />
+            </div>
+            <div>
+              <label>أو رابط شعار مباشر</label>
+              <input id="logoUrl" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-primary" id="saveBrandingBtn">حفظ الهوية والنصوص</button>
+            <button class="btn" id="resetLogoBtn">استعادة الشعار الافتراضي</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>إضافة إعلان</h3>
+          <form id="announcementForm">
+            <input required name="title" placeholder="عنوان الإعلان" />
+            <textarea required name="body" placeholder="نص الإعلان" style="margin-top:8px"></textarea>
+            <div style="margin-top:8px"><button class="btn btn-primary" type="submit">نشر الإعلان</button></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>إدارة أنواع المفقودات</h3>
+          <div class="row">
+            <input id="newLostType" placeholder="مثال: بطاقة جامعية، مفاتيح، سماعات" style="max-width:320px" />
+            <button class="btn btn-primary" id="addLostTypeBtn">إضافة نوع</button>
+          </div>
+          <div id="lostTypesChips" class="row" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+          <h3>إضافة بلاغ مفقودات</h3>
+          <form id="lostForm">
+            <div class="grid">
+              <div>
+                <label>نوع المفقود</label>
+                <select required name="type" id="lostFormType"></select>
+              </div>
+              <div>
+                <label>مكان الوجود</label>
+                <input required name="location" placeholder="مثال: المكتبة - الطابق الثاني" />
+              </div>
+            </div>
+            <label>العنوان</label>
+            <input required name="title" placeholder="مثال: حقيبة سوداء" />
+            <label>التفاصيل</label>
+            <textarea required name="details" placeholder="مواصفات إضافية أو طريقة الاستلام"></textarea>
+            <label>صورة المفقود (اختياري)</label>
+            <input type="file" id="lostImageInput" accept="image/*" />
+            <div style="margin-top:10px"><button class="btn btn-primary" type="submit">حفظ البلاغ</button></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>إدارة المشاكل والاقتراحات</h3>
+          <div id="adminTickets"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "student_associations_portal_v1";
+    const DEFAULT_LOGO_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" stroke="#fff" stroke-width="2.5"/><path d="M32 12L38 26L52 32L38 38L32 52L26 38L12 32L26 26L32 12Z" stroke="#e4be6a" stroke-width="2.5"/></svg>`;
+
+    const defaultState = {
+      passcode: "admin123",
+      branding: {
+        title: "الهيئات الطلابية",
+        subtitle: "Student Associations",
+        heroTitle: "أهلاً بكم في منصة الهيئة الطلابية",
+        heroDesc: "متابعة الإعلانات، طرح المشاكل والاقتراحات، والبحث عن المفقودات.",
+        about: "جهة تمثيلية طلابية تهدف إلى خدمة الطلبة وتسهيل التواصل مع الإدارة.",
+        missions: "نشر الإعلانات الرسمية، متابعة شكاوى ومقترحات الطلاب، وتنظيم استعادة المفقودات.",
+        logoDataUrl: ""
+      },
+      lostTypes: ["بطاقة جامعية", "محفظة", "مفاتيح", "هاتف / سماعات", "دفاتر وأوراق"],
+      announcements: [
+        { id: "a1", title: "بدء استقبال المفقودات", body: "يرجى مراجعة مكتب الهيئة لاستلام المفقودات المسجلة.", date: "اليوم" }
+      ],
+      problems: [],
+      suggestions: [],
+      lostItems: []
+    };
+
+    let state = loadState();
+    let isAuthed = false;
+    let pendingLostImage = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw), branding: { ...defaultState.branding, ...(JSON.parse(raw).branding || {}) } };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function toast(msg) {
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById(tab).classList.add("active");
+    }
+
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function compressImage(file, maxSize = 600, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const val = document.getElementById("passInput").value.trim();
+      if (val === state.passcode) {
+        isAuthed = true;
+        document.getElementById("loginCard").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        fillAdminInputs();
+        toast("تم الدخول إلى بوابة الهيئة");
+      } else {
+        toast("رمز الدخول غير صحيح");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      isAuthed = false;
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("loginCard").classList.remove("hidden");
+    });
+
+    function fillAdminInputs() {
+      const b = state.branding;
+      cfgTitle.value = b.title;
+      cfgSubtitle.value = b.subtitle;
+      cfgHeroTitle.value = b.heroTitle;
+      cfgHeroDesc.value = b.heroDesc;
+      cfgAbout.value = b.about;
+      cfgMissions.value = b.missions;
+      logoUrl.value = b.logoDataUrl.startsWith("http") ? b.logoDataUrl : "";
+    }
+
+    logoUpload.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      state.branding.logoDataUrl = await compressImage(file, 260, 0.82);
+      toast("تم تحميل الشعار، اضغط حفظ الهوية لتثبيته");
+    });
+
+    saveBrandingBtn.addEventListener("click", () => {
+      state.branding.title = cfgTitle.value.trim() || defaultState.branding.title;
+      state.branding.subtitle = cfgSubtitle.value.trim() || defaultState.branding.subtitle;
+      state.branding.heroTitle = cfgHeroTitle.value.trim() || defaultState.branding.heroTitle;
+      state.branding.heroDesc = cfgHeroDesc.value.trim() || defaultState.branding.heroDesc;
+      state.branding.about = cfgAbout.value.trim();
+      state.branding.missions = cfgMissions.value.trim();
+      if (logoUrl.value.trim()) state.branding.logoDataUrl = logoUrl.value.trim();
+      saveState();
+      toast("تم حفظ الهوية والنصوص");
+    });
+
+    resetLogoBtn.addEventListener("click", () => {
+      state.branding.logoDataUrl = "";
+      logoUrl.value = "";
+      saveState();
+      toast("تمت استعادة الشعار الافتراضي");
+    });
+
+    announcementForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.announcements.unshift({
+        id: "a_" + Date.now(),
+        title: fd.get("title").trim(),
+        body: fd.get("body").trim(),
+        date: new Date().toLocaleDateString("ar")
+      });
+      e.target.reset();
+      saveState();
+      toast("تم نشر الإعلان");
+    });
+
+    addLostTypeBtn.addEventListener("click", () => {
+      const val = newLostType.value.trim();
+      if (!val || state.lostTypes.includes(val)) return;
+      state.lostTypes.push(val);
+      newLostType.value = "";
+      saveState();
+      toast("تمت إضافة النوع");
+    });
+
+    lostImageInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      pendingLostImage = file ? await compressImage(file, 700, 0.72) : "";
+    });
+
+    lostForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.lostItems.unshift({
+        id: "l_" + Date.now(),
+        type: fd.get("type"),
+        location: fd.get("location").trim(),
+        title: fd.get("title").trim(),
+        details: fd.get("details").trim(),
+        image: pendingLostImage,
+        date: new Date().toLocaleDateString("ar")
+      });
+      pendingLostImage = "";
+      e.target.reset();
+      saveState();
+      toast("تم حفظ بلاغ المفقودات");
+    });
+
+    problemForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.problems.unshift({
+        id: "p_" + Date.now(),
+        title: fd.get("title").trim(),
+        details: fd.get("details").trim(),
+        contact: fd.get("contact").trim(),
+        status: "قيد المراجعة",
+        date: new Date().toLocaleDateString("ar")
+      });
+      e.target.reset();
+      saveState();
+      toast("تم إرسال المشكلة");
+    });
+
+    suggestionForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.suggestions.unshift({
+        id: "s_" + Date.now(),
+        title: fd.get("title").trim(),
+        details: fd.get("details").trim(),
+        status: "قيد المراجعة",
+        date: new Date().toLocaleDateString("ar")
+      });
+      e.target.reset();
+      saveState();
+      toast("تم إرسال الاقتراح");
+    });
+
+    exportBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "student_associations_backup.json";
+      a.click();
+    });
+
+    importFile.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        state = { ...structuredClone(defaultState), ...data };
+        saveState();
+        fillAdminInputs();
+        toast("تمت استعادة النسخة الاحتياطية");
+      } catch {
+        toast("ملف JSON غير صالح");
+      }
+    });
+
+    lostSearch.addEventListener("input", renderLost);
+    lostFilterType.addEventListener("change", renderLost);
+
+    function renderAll() {
+      const b = state.branding;
+      document.title = b.title;
+      brandTitle.textContent = b.title;
+      brandSubtitle.textContent = b.subtitle;
+      heroTitle.textContent = b.heroTitle;
+      heroDesc.textContent = b.heroDesc;
+      aboutText.textContent = b.about;
+      missionsText.textContent = b.missions;
+
+      brandLogoBox.innerHTML = b.logoDataUrl
+        ? `<img src="${b.logoDataUrl}" alt="logo" />`
+        : DEFAULT_LOGO_SVG;
+
+      const annHtml = (list, limit) => (limit ? list.slice(0, limit) : list).map(a => `
+        <div class="card" style="margin-top:10px">
+          <div class="row" style="justify-content:space-between">
+            <strong>${esc(a.title)}</strong>
+            <span class="badge">${esc(a.date)}</span>
+          </div>
+          <p class="muted" style="margin:6px 0 0">${esc(a.body)}</p>
+          ${isAuthed ? `<div class="item-actions"><button class="btn btn-danger" onclick="delItem('announcements','${a.id}')">حذف</button></div>` : ""}
+        </div>
+      `).join("") || `<p class="muted">لا توجد إعلانات حالياً.</p>`;
+
+      homeAnnouncements.innerHTML = annHtml(state.announcements, 3);
+      announcementsList.innerHTML = annHtml(state.announcements);
+
+      const renderTickets = (list, kind) => list.map(t => `
+        <div class="card" style="margin-top:10px">
+          <div class="row" style="justify-content:space-between">
+            <strong>${esc(t.title)}</strong>
+            <span class="badge">${esc(t.status)}</span>
+          </div>
+          <p class="muted" style="margin:6px 0 0">${esc(t.details)}</p>
+        </div>
+      `).join("") || `<p class="muted">لا توجد عناصر بعد.</p>`;
+
+      problemsList.innerHTML = renderTickets(state.problems, "problems");
+      suggestionsList.innerHTML = renderTickets(state.suggestions, "suggestions");
+
+      lostFilterType.innerHTML = `<option value="">كل الأنواع</option>` + state.lostTypes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+      lostFormType.innerHTML = state.lostTypes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+      lostTypesChips.innerHTML = state.lostTypes.map(t => `
+        <span class="badge">${esc(t)} <button style="border:none;background:none;cursor:pointer;color:var(--danger)" onclick="delLostType('${esc(t)}')">×</button></span>
+      `).join("");
+
+      renderLost();
+      renderAdminTickets();
+    }
+
+    function renderLost() {
+      const q = lostSearch.value.trim().toLowerCase();
+      const type = lostFilterType.value;
+      const items = state.lostItems.filter(i =>
+        (!type || i.type === type) &&
+        (!q || (i.title + i.details + i.location).toLowerCase().includes(q))
+      );
+      lostList.innerHTML = items.map(i => `
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <span class="badge">${esc(i.type)}</span>
+            <small class="muted">${esc(i.date)}</small>
+          </div>
+          <h3 style="margin:8px 0 4px">${esc(i.title)}</h3>
+          <div class="muted">المكان: ${esc(i.location)}</div>
+          <p style="margin:6px 0 0">${esc(i.details)}</p>
+          ${i.image ? `<img class="lost-img" src="${i.image}" alt="${esc(i.title)}" />` : ""}
+          ${isAuthed ? `<div class="item-actions"><button class="btn btn-danger" onclick="delItem('lostItems','${i.id}')">حذف</button></div>` : ""}
+        </div>
+      `).join("") || `<div class="card"><p class="muted">لا توجد مفقودات مطابقة.</p></div>`;
+    }
+
+    function renderAdminTickets() {
+      const rows = [
+        ...state.problems.map(p => ({ ...p, kind: "problems", label: "مشكلة" })),
+        ...state.suggestions.map(s => ({ ...s, kind: "suggestions", label: "اقتراح" }))
+      ];
+      adminTickets.innerHTML = rows.map(r => `
+        <div class="card" style="margin-top:10px">
+          <div class="row" style="justify-content:space-between">
+            <strong>[${r.label}] ${esc(r.title)}</strong>
+            <span class="badge">${esc(r.status)}</span>
+          </div>
+          <p class="muted">${esc(r.details)}</p>
+          <div class="item-actions">
+            <button class="btn" onclick="toggleStatus('${r.kind}','${r.id}')">تبديل الحالة</button>
+            <button class="btn btn-danger" onclick="delItem('${r.kind}','${r.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("") || `<p class="muted">لا توجد طلبات للمراجعة.</p>`;
+    }
+
+    window.delItem = (col, id) => {
+      state[col] = state[col].filter(x => x.id !== id);
+      saveState();
+    };
+    window.delLostType = (t) => {
+      state.lostTypes = state.lostTypes.filter(x => x !== t);
+      saveState();
+    };
+    window.toggleStatus = (col, id) => {
+      const item = state[col].find(x => x.id === id);
+      if (item) item.status = item.status === "تم الحل" ? "قيد المراجعة" : "تم الحل";
+      saveState();
+    };
+    function esc(s = "") {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
