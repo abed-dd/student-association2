@@ -3,148 +3,270 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الهيئات الطلابية</title>
+  <title>الهيئات الطلابية — كلية الهندسة المعمارية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f6f5;
+      --paper: #f5f6f3;
       --surface: #ffffff;
-      --ink: #102822;
-      --muted: #536963;
-      --primary: #0f5c49;
-      --primary-dark: #08392d;
-      --accent: #c79a3b;
-      --border: #d7e3df;
-      --danger: #b42318;
-      --ok: #067647;
+      --ink: #0f241f;
+      --muted: #566963;
+      --primary: #0d5342;
+      --primary-deep: #072e24;
+      --brass: #b88c3a;
+      --brass-soft: rgba(184, 140, 58, .14);
+      --hairline: #dce4e0;
+      --grid: rgba(13, 83, 66, .045);
+      --danger: #a61b1b;
+      --ok: #0d6e4e;
+      --font-sans: "IBM Plex Sans Arabic", "Tajawal", system-ui, -apple-system, sans-serif;
+      --font-display: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.7;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-variant-numeric: tabular-nums;
     }
+
+    /* Header */
     header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 12px 18px;
       position: sticky;
       top: 0;
-      z-index: 30;
-      box-shadow: 0 4px 16px rgba(8, 57, 45, .18);
+      z-index: 40;
+      background: rgba(7, 46, 36, .95);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,.12);
     }
     .topbar {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      width: 48px; height: 48px; border-radius: 12px;
-      display: grid; place-items: center; overflow: hidden;
-      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-frame {
+      width: 52px; height: 52px;
+      border-radius: 6px;
+      border: 1px solid rgba(184, 140, 58, .55);
+      background: rgba(255,255,255,.06);
+      display: grid; place-items: center;
+      overflow: hidden;
       flex-shrink: 0;
     }
-    .brand-logo img, .brand-logo svg { width: 100%; height: 100%; object-fit: cover; padding: 4px; }
-    .brand h1 { margin: 0; font-size: 1.1rem; }
-    .brand small { display: block; opacity: .85; font-size: .78rem; }
-    .sync-pill {
-      font-size: .75rem; padding: 3px 9px; border-radius: 999px;
-      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+    .brand-frame img, .brand-frame svg { width: 100%; height: 100%; object-fit: cover; padding: 5px; }
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+    .brand small {
+      display: block;
+      font-size: .74rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #e2c88d;
+      font-weight: 500;
+    }
+    .sync-tag {
+      font-size: .72rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.08);
+      color: #e9f2ef;
       white-space: nowrap;
     }
     nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    nav button, .btn {
-      border: 1px solid var(--border);
+    nav button {
+      font-family: var(--font-sans);
+      background: transparent;
+      color: rgba(255,255,255,.86);
+      border: 1px solid transparent;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: .88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    nav button:hover { color: #fff; border-color: rgba(255,255,255,.22); }
+    nav button.active {
+      background: var(--brass);
+      color: var(--primary-deep);
+      font-weight: 700;
+    }
+
+    main { max-width: 1180px; margin: 28px auto; padding: 0 20px 64px; }
+    .section { display: none; animation: fadeIn .22s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* Architectural Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 68%, #156954 100%);
+      color: #fff;
+      border-radius: 10px;
+      padding: 42px 36px;
+      overflow: hidden;
+      border: 1px solid rgba(184, 140, 58, .35);
+      margin-bottom: 20px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+      color: #e6cb92; margin-bottom: 10px; font-weight: 600;
+    }
+    .hero h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.25;
+      max-width: 760px;
+    }
+    .hero p { margin: 0; color: rgba(255,255,255,.9); max-width: 700px; font-size: 1.02rem; font-weight: 300; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; position: relative; z-index: 2; }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-right: 3px solid var(--brass);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .metric strong { display: block; font-family: var(--font-display); font-size: 1.65rem; color: var(--primary-deep); line-height: 1.1; }
+    .metric span { font-size: .84rem; color: var(--muted); }
+
+    /* Cards & Grids */
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline); margin-bottom: 14px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      font-family: var(--font-sans);
+      border: 1px solid var(--hairline);
       background: var(--surface);
       color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 6px;
       font-size: .9rem;
-      transition: .15s ease;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .16s ease;
     }
-    nav button:hover, .btn:hover { transform: translateY(-1px); }
-    header nav button {
+    .btn:hover { border-color: var(--primary); }
+    .btn-brass {
+      background: var(--brass);
+      color: var(--primary-deep);
+      border-color: var(--brass);
+      font-weight: 700;
+    }
+    .btn-brass:hover { filter: brightness(1.05); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-ghost-light {
       background: rgba(255,255,255,.1);
-      color: #fff;
-      border-color: rgba(255,255,255,.22);
-    }
-    header nav button.active, .btn-accent {
-      background: var(--accent);
-      color: var(--ink);
-      border-color: transparent;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .btn-outline-light {
-      background: rgba(255,255,255,.14);
       color: #fff;
       border-color: rgba(255,255,255,.35);
     }
+    .btn-ghost-light:hover { background: rgba(255,255,255,.18); }
     .btn-danger { background: #fef3f2; color: var(--danger); border-color: #fecdca; }
-    main { max-width: 1140px; margin: 24px auto; padding: 0 16px 56px; }
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(16, 40, 34, .04);
-    }
-    .hero {
-      background: linear-gradient(125deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      border: none;
-      padding: 32px 28px;
-    }
-    .hero h2 { margin: 0 0 8px; font-size: clamp(1.35rem, 2.5vw, 1.9rem); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .section { display: none; }
-    .section.active { display: block; }
-    label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: .9rem; }
+
+    label { display: block; font-size: .88rem; font-weight: 600; color: var(--primary-deep); margin: 12px 0 5px; }
     input, textarea, select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      background: #fff;
+      font-family: var(--font-sans);
+      padding: 11px 13px;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      background: #fcfdfb;
       color: var(--ink);
+      font-size: .94rem;
     }
-    textarea { min-height: 92px; resize: vertical; }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 83, 66, .1);
+      background: #fff;
+    }
+    textarea { min-height: 98px; resize: vertical; }
+
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .muted { color: var(--muted); font-size: .92rem; }
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 10px; border-radius: 999px;
-      font-size: .78rem; background: #e6f1ed; color: var(--primary-dark); font-weight: 700;
+      padding: 3px 10px; border-radius: 4px;
+      font-size: .78rem; font-weight: 700;
+      background: var(--brass-soft); color: var(--primary-deep);
+      border: 1px solid rgba(184, 140, 58, .3);
     }
-    .badge-ok { background: #ecfdf3; color: var(--ok); }
+    .badge-ok { background: #e9f6f0; color: var(--ok); border-color: rgba(13, 110, 78, .25); }
     .lost-img {
-      width: 100%; height: 190px; object-fit: cover;
-      border-radius: 10px; margin-top: 10px; border: 1px solid var(--border);
+      width: 100%; height: 210px; object-fit: cover;
+      border-radius: 6px; margin-top: 12px; border: 1px solid var(--hairline);
     }
-    .muted { color: var(--muted); font-size: .92rem; }
-    .item-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .item-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
     .hidden { display: none !important; }
     .toast {
-      position: fixed; bottom: 20px; left: 20px; background: var(--primary-dark);
-      color: #fff; padding: 11px 16px; border-radius: 10px; z-index: 60;
-      box-shadow: 0 8px 24px rgba(0,0,0,.22); font-size: .9rem;
+      position: fixed; bottom: 22px; left: 22px; z-index: 80;
+      background: var(--primary-deep); color: #fff;
+      border-right: 4px solid var(--brass);
+      padding: 12px 18px; border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(7, 46, 36, .28);
+      font-size: .9rem;
     }
     @media (max-width: 640px) {
-      .hero { padding: 22px 18px; }
+      .hero { padding: 28px 20px; }
       .hero-actions .btn { flex: 1 1 140px; text-align: center; }
     }
   </style>
@@ -153,12 +275,12 @@
   <header>
     <div class="topbar">
       <div class="brand">
-        <div class="brand-logo" id="brandLogoBox"></div>
+        <div class="brand-frame" id="brandLogoBox"></div>
         <div>
           <h1 id="brandTitle">الهيئات الطلابية</h1>
-          <small id="brandSubtitle">Student Associations</small>
+          <small id="brandSubtitle">Architecture Student Council</small>
         </div>
-        <span class="sync-pill" id="syncBadge">محلي</span>
+        <span class="sync-tag" id="syncBadge">محلي</span>
       </div>
       <nav aria-label="التنقل الرئيسي">
         <button data-tab="home" class="active">الرئيسية</button>
@@ -174,31 +296,33 @@
   <main>
     <!-- الرئيسية -->
     <section id="home" class="section active">
-      <div class="card hero">
+      <div class="hero">
+        <div class="hero-kicker">منصة تمثيل ومتابعة طلابية</div>
         <h2 id="heroTitle">أهلاً بكم في منصة الهيئة الطلابية</h2>
-        <p id="heroDesc" style="margin:0;opacity:.94;max-width:720px">متابعة الإعلانات، طرح المشاكل والاقتراحات، والبحث عن المفقودات.</p>
+        <p id="heroDesc">مساحة موحدة للإعلانات الرسمية، متابعة المشاكل والمقترحات، والبحث السريع عن المفقودات.</p>
         <div class="hero-actions">
-          <button class="btn btn-accent" type="button" onclick="switchTab('lost')">المفقودات</button>
-          <button class="btn btn-outline-light" type="button" onclick="switchTab('problems')">المشاكل</button>
-          <button class="btn btn-outline-light" type="button" onclick="switchTab('suggestions')">الاقتراحات</button>
+          <button class="btn btn-brass" type="button" onclick="switchTab('lost')">المفقودات</button>
+          <button class="btn btn-ghost-light" type="button" onclick="switchTab('problems')">المشاكل</button>
         </div>
       </div>
 
+      <div class="metrics" id="metricsBar"></div>
+
       <div class="grid">
         <div class="card">
-          <h3>من نحن</h3>
+          <div class="section-head"><h3>من نحن</h3><span class="badge">01</span></div>
           <p id="aboutText" class="muted" style="margin:0"></p>
         </div>
         <div class="card">
-          <h3>مهامنا</h3>
+          <div class="section-head"><h3>مهامنا</h3><span class="badge">02</span></div>
           <p id="missionsText" class="muted" style="margin:0"></p>
         </div>
       </div>
 
       <div class="card">
-        <div class="row" style="justify-content:space-between">
+        <div class="section-head">
           <h3 style="margin:0">أحدث الإعلانات</h3>
-          <button class="btn" type="button" onclick="switchTab('announcements')">عرض الكل</button>
+          <button class="btn" type="button" onclick="switchTab('announcements')">كل الإعلانات</button>
         </div>
         <div id="homeAnnouncements"></div>
       </div>
@@ -207,7 +331,7 @@
     <!-- الإعلانات -->
     <section id="announcements" class="section">
       <div class="card">
-        <h2>إعلانات الهيئة الطلابية</h2>
+        <div class="section-head"><h2 style="margin:0">إعلانات الهيئة الطلابية</h2></div>
         <div id="announcementsList"></div>
       </div>
     </section>
@@ -215,19 +339,19 @@
     <!-- المشاكل -->
     <section id="problems" class="section">
       <div class="card">
-        <h2>طرح مشكلة</h2>
+        <div class="section-head"><h2 style="margin:0">طرح مشكلة</h2></div>
         <form id="problemForm">
           <label for="probTitle">العنوان</label>
-          <input id="probTitle" required name="title" placeholder="مثال: ضعف الإنارة في القاعة 3" />
+          <input id="probTitle" required name="title" placeholder="مثال: تعطل التكييف في مرسم السنة الثالثة" />
           <label for="probDetails">التفاصيل</label>
-          <textarea id="probDetails" required name="details" placeholder="اشرح المشكلة باختصار..."></textarea>
+          <textarea id="probDetails" required name="details" placeholder="وضح الموقع والوصف الدقيق للمشكلة..."></textarea>
           <label for="probContact">معلومات تواصل (اختياري)</label>
           <input id="probContact" name="contact" placeholder="الاسم أو البريد أو الرقم" />
-          <div style="margin-top:12px"><button class="btn btn-primary" type="submit">إرسال المشكلة</button></div>
+          <div style="margin-top:14px"><button class="btn btn-primary" type="submit">إرسال المشكلة</button></div>
         </form>
       </div>
       <div class="card">
-        <h3>المشاكل المسجلة</h3>
+        <div class="section-head"><h3 style="margin:0">المشاكل المسجلة</h3></div>
         <div id="problemsList"></div>
       </div>
     </section>
@@ -235,17 +359,17 @@
     <!-- الاقتراحات -->
     <section id="suggestions" class="section">
       <div class="card">
-        <h2>طرح اقتراح</h2>
+        <div class="section-head"><h2 style="margin:0">طرح اقتراح</h2></div>
         <form id="suggestionForm">
           <label for="sugTitle">العنوان</label>
-          <input id="sugTitle" required name="title" placeholder="مثال: تنظيم جلسة تعريفية للطلاب الجدد" />
+          <input id="sugTitle" required name="title" placeholder="مثال: معرض مشاريع نهاية الفصل" />
           <label for="sugDetails">التفاصيل</label>
           <textarea id="sugDetails" required name="details" placeholder="اكتب تفاصيل الاقتراح..."></textarea>
-          <div style="margin-top:12px"><button class="btn btn-primary" type="submit">إرسال الاقتراح</button></div>
+          <div style="margin-top:14px"><button class="btn btn-primary" type="submit">إرسال الاقتراح</button></div>
         </form>
       </div>
       <div class="card">
-        <h3>الاقتراحات المسجلة</h3>
+        <div class="section-head"><h3 style="margin:0">الاقتراحات المسجلة</h3></div>
         <div id="suggestionsList"></div>
       </div>
     </section>
@@ -253,11 +377,11 @@
     <!-- المفقودات -->
     <section id="lost" class="section">
       <div class="card">
-        <h2>البحث عن المفقودات</h2>
+        <div class="section-head"><h2 style="margin:0">البحث عن المفقودات</h2></div>
         <div class="grid">
           <div>
             <label for="lostSearch">بحث بالكلمات</label>
-            <input id="lostSearch" placeholder="ابحث بالعنوان أو المكان..." />
+            <input id="lostSearch" placeholder="ابحث بالعنوان، المكان، أو المواصفات..." />
           </div>
           <div>
             <label for="lostFilterType">تصفية حسب النوع</label>
@@ -271,15 +395,15 @@
     <!-- بوابة الهيئة -->
     <section id="portal" class="section">
       <div class="card" id="loginCard">
-        <h2>دخول أعضاء الهيئة</h2>
+        <div class="section-head"><h2 style="margin:0">دخول أعضاء الهيئة</h2></div>
         <p class="muted">الرمز الافتراضي للتجربة: <code>admin123</code> (يمكن تغييره من الإعدادات بعد الدخول).</p>
         <input type="password" id="passInput" placeholder="أدخل رمز الدخول" />
-        <div style="margin-top:10px"><button class="btn btn-primary" id="loginBtn" type="button">دخول</button></div>
+        <div style="margin-top:12px"><button class="btn btn-primary" id="loginBtn" type="button">دخول</button></div>
       </div>
 
       <div id="adminPanel" class="hidden">
         <div class="card">
-          <div class="row" style="justify-content:space-between">
+          <div class="section-head">
             <h2 style="margin:0">الهوية البصرية والنصوص</h2>
             <div class="row">
               <button class="btn" id="exportBtn" type="button">تصدير JSON</button>
@@ -289,53 +413,26 @@
           </div>
 
           <div class="grid">
-            <div>
-              <label for="cfgTitle">اسم المنصة</label>
-              <input id="cfgTitle" />
-            </div>
-            <div>
-              <label for="cfgSubtitle">السطر الفرعي / الإنجليزي</label>
-              <input id="cfgSubtitle" />
-            </div>
+            <div><label for="cfgTitle">اسم المنصة</label><input id="cfgTitle" /></div>
+            <div><label for="cfgSubtitle">السطر الفرعي / الإنجليزي</label><input id="cfgSubtitle" /></div>
           </div>
           <label for="cfgHeroTitle">عنوان الواجهة الرئيسية</label>
           <input id="cfgHeroTitle" />
           <label for="cfgHeroDesc">وصف الواجهة الرئيسية</label>
           <input id="cfgHeroDesc" />
           <div class="grid">
-            <div>
-              <label for="cfgAbout">من نحن</label>
-              <textarea id="cfgAbout"></textarea>
-            </div>
-            <div>
-              <label for="cfgMissions">مهامنا</label>
-              <textarea id="cfgMissions"></textarea>
-            </div>
+            <div><label for="cfgAbout">من نحن</label><textarea id="cfgAbout"></textarea></div>
+            <div><label for="cfgMissions">مهامنا</label><textarea id="cfgMissions"></textarea></div>
           </div>
-
           <div class="grid">
-            <div>
-              <label for="logoUpload">رفع شعار / لوغو (يُضغط تلقائياً)</label>
-              <input type="file" id="logoUpload" accept="image/*" />
-            </div>
-            <div>
-              <label for="logoUrl">أو رابط شعار مباشر</label>
-              <input id="logoUrl" placeholder="https://..." />
-            </div>
+            <div><label for="logoUpload">رفع شعار / لوغو (يُضغط تلقائياً)</label><input type="file" id="logoUpload" accept="image/*" /></div>
+            <div><label for="logoUrl">أو رابط شعار مباشر</label><input id="logoUrl" placeholder="https://..." /></div>
           </div>
-
           <div class="grid">
-            <div>
-              <label for="cfgPasscode">رمز دخول أعضاء الهيئة</label>
-              <input id="cfgPasscode" placeholder="admin123" />
-            </div>
-            <div>
-              <label for="cfgDbUrl">رابط Firebase Realtime Database مستقل (اختياري)</label>
-              <input id="cfgDbUrl" placeholder="https://your-project-default-rtdb.firebaseio.com/student_associations" />
-            </div>
+            <div><label for="cfgPasscode">رمز دخول أعضاء الهيئة</label><input id="cfgPasscode" placeholder="admin123" /></div>
+            <div><label for="cfgDbUrl">رابط Firebase Realtime Database مستقل (اختياري)</label><input id="cfgDbUrl" placeholder="https://project-default-rtdb.firebaseio.com/student_associations" /></div>
           </div>
-
-          <div class="row" style="margin-top:12px">
+          <div class="row" style="margin-top:14px">
             <button class="btn btn-primary" id="saveBrandingBtn" type="button">حفظ الهوية والإعدادات</button>
             <button class="btn" id="syncNowBtn" type="button">مزامنة الآن</button>
             <button class="btn" id="resetLogoBtn" type="button">استعادة الشعار الافتراضي</button>
@@ -343,48 +440,42 @@
         </div>
 
         <div class="card">
-          <h3>إضافة إعلان</h3>
+          <div class="section-head"><h3 style="margin:0">إضافة إعلان</h3></div>
           <form id="announcementForm">
             <input required name="title" placeholder="عنوان الإعلان" />
-            <textarea required name="body" placeholder="نص الإعلان" style="margin-top:8px"></textarea>
-            <div style="margin-top:8px"><button class="btn btn-primary" type="submit">نشر الإعلان</button></div>
+            <textarea required name="body" placeholder="نص الإعلان" style="margin-top:10px"></textarea>
+            <div style="margin-top:10px"><button class="btn btn-primary" type="submit">نشر الإعلان</button></div>
           </form>
         </div>
 
         <div class="card">
-          <h3>إدارة أنواع المفقودات</h3>
+          <div class="section-head"><h3 style="margin:0">إدارة أنواع المفقودات</h3></div>
           <div class="row">
-            <input id="newLostType" placeholder="مثال: بطاقة جامعية، مفاتيح، سماعات" style="max-width:340px" />
+            <input id="newLostType" placeholder="مثال: مسطرة T، أقلام تحبير، بطاقة جامعية" style="max-width:360px" />
             <button class="btn btn-primary" id="addLostTypeBtn" type="button">إضافة نوع</button>
           </div>
           <div id="lostTypesChips" class="row" style="margin-top:12px"></div>
         </div>
 
         <div class="card">
-          <h3>إضافة بلاغ مفقودات</h3>
+          <div class="section-head"><h3 style="margin:0">إضافة بلاغ مفقودات</h3></div>
           <form id="lostForm">
             <div class="grid">
-              <div>
-                <label for="lostFormType">نوع المفقود</label>
-                <select required name="type" id="lostFormType"></select>
-              </div>
-              <div>
-                <label for="lostLocation">مكان الوجود</label>
-                <input id="lostLocation" required name="location" placeholder="مثال: المكتبة - الطابق الثاني" />
-              </div>
+              <div><label for="lostFormType">نوع المفقود</label><select required name="type" id="lostFormType"></select></div>
+              <div><label for="lostLocation">مكان الوجود</label><input id="lostLocation" required name="location" placeholder="مثال: مرسم 2 — الطابق الأول" /></div>
             </div>
             <label for="lostTitle">العنوان</label>
-            <input id="lostTitle" required name="title" placeholder="مثال: حقيبة سوداء" />
+            <input id="lostTitle" required name="title" placeholder="مثال: أنبوب رسومات أسود" />
             <label for="lostDetails">التفاصيل</label>
-            <textarea id="lostDetails" required name="details" placeholder="مواصفات إضافية أو طريقة الاستلام"></textarea>
+            <textarea id="lostDetails" required name="details" placeholder="مواصفات إضافية أو مكان الاستلام"></textarea>
             <label for="lostImageInput">صورة المفقود (اختياري)</label>
             <input type="file" id="lostImageInput" accept="image/*" />
-            <div style="margin-top:10px"><button class="btn btn-primary" type="submit">حفظ البلاغ</button></div>
+            <div style="margin-top:12px"><button class="btn btn-primary" type="submit">حفظ البلاغ</button></div>
           </form>
         </div>
 
         <div class="card">
-          <h3>إدارة المشاكل والاقتراحات</h3>
+          <div class="section-head"><h3 style="margin:0">إدارة المشاكل والاقتراحات</h3></div>
           <div id="adminTickets"></div>
         </div>
       </div>
@@ -393,23 +484,23 @@
 
   <script>
     const STORAGE_KEY = "student_associations_portal_v1";
-    const DEFAULT_LOGO_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" stroke="#fff" stroke-width="2.5"/><path d="M32 12L38 26L52 32L38 38L32 52L26 38L12 32L26 26L32 12Z" stroke="#e4be6a" stroke-width="2.5"/></svg>`;
+    const DEFAULT_LOGO_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="48" height="48" rx="4" stroke="#e2c88d" stroke-width="2"/><path d="M32 14L46 32L32 50L18 32L32 14Z" stroke="#fff" stroke-width="2"/><circle cx="32" cy="32" r="6" stroke="#e2c88d" stroke-width="2"/></svg>`;
 
     const defaultState = {
       passcode: "admin123",
       cloudUrl: "",
       branding: {
         title: "الهيئات الطلابية",
-        subtitle: "Student Associations",
+        subtitle: "Architecture Student Council",
         heroTitle: "أهلاً بكم في منصة الهيئة الطلابية",
-        heroDesc: "متابعة الإعلانات، طرح المشاكل والاقتراحات، والبحث عن المفقودات.",
-        about: "جهة تمثيلية طلابية تهدف إلى خدمة الطلبة وتسهيل التواصل مع الإدارة.",
-        missions: "نشر الإعلانات الرسمية، متابعة شكاوى ومقترحات الطلاب، وتنظيم استعادة المفقودات.",
+        heroDesc: "مساحة موحدة للإعلانات الرسمية، متابعة المشاكل والمقترحات، والبحث السريع عن المفقودات.",
+        about: "جهة تمثيلية طلابية في كلية الهندسة المعمارية تعنى بخدمة الطلبة وتنسيق المبادرات الأكاديمية.",
+        missions: "نشر الإعلانات الرسمية، متابعة قضايا المراسم والمرافق، وتنظيم استعادة المفقودات.",
         logoDataUrl: ""
       },
-      lostTypes: ["بطاقة جامعية", "محفظة", "مفاتيح", "هاتف / سماعات", "دفاتر وأوراق"],
+      lostTypes: ["بطاقة جامعية", "أدوات رسم هندسي", "محفظة", "مفاتيح", "هاتف / سماعات"],
       announcements: [
-        { id: "a1", title: "بدء استقبال المفقودات", body: "يرجى مراجعة مكتب الهيئة لاستلام المفقودات المسجلة.", date: "اليوم" }
+        { id: "a1", title: "تنظيم مكتب المفقودات", body: "يمكن مراجعة مكتب الهيئة لتسجيل أو استلام المفقودات خلال ساعات الدوام.", date: "اليوم" }
       ],
       problems: [],
       suggestions: [],
@@ -422,9 +513,7 @@
     let initialCloudReadDone = false;
     let eventSourceRef = null;
 
-    function cloneDefault() {
-      return JSON.parse(JSON.stringify(defaultState));
-    }
+    const cloneDefault = () => JSON.parse(JSON.stringify(defaultState));
 
     function normalizeState(rawObj) {
       const base = cloneDefault();
@@ -447,15 +536,19 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         return normalizeState(raw ? JSON.parse(raw) : null);
-      } catch {
-        return cloneDefault();
-      }
+      } catch { return cloneDefault(); }
+    }
+
+    function isSafeMediaUrl(url = "") {
+      const u = String(url).trim();
+      return u.startsWith("data:image/") || u.startsWith("https://") || u.startsWith("http://");
     }
 
     function setSyncBadge(text, ok = false) {
       const el = document.getElementById("syncBadge");
       el.textContent = text;
-      el.style.background = ok ? "rgba(6, 118, 71, .35)" : "rgba(255,255,255,.14)";
+      el.style.borderColor = ok ? "rgba(13, 110, 78, .7)" : "rgba(255,255,255,.22)";
+      el.style.color = ok ? "#bdf2dc" : "#e9f2ef";
     }
 
     function buildEndpoint(url) {
@@ -468,11 +561,7 @@
 
     async function pullCloud() {
       const endpoint = buildEndpoint(state.cloudUrl);
-      if (!endpoint) {
-        initialCloudReadDone = true;
-        setSyncBadge("محلي");
-        return;
-      }
+      if (!endpoint) { initialCloudReadDone = true; setSyncBadge("محلي"); return; }
       setSyncBadge("قراءة...");
       try {
         const res = await fetch(endpoint, { cache: "no-store" });
@@ -480,16 +569,13 @@
         const data = await res.json();
         initialCloudReadDone = true;
         if (data && typeof data === "object") {
-          const merged = normalizeState({ ...data, cloudUrl: state.cloudUrl });
-          state = merged;
+          state = normalizeState({ ...data, cloudUrl: state.cloudUrl });
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
           if (isAuthed) fillAdminInputs();
         }
         setSyncBadge("متصل", true);
-      } catch {
-        setSyncBadge("وضع محلي");
-      }
+      } catch { setSyncBadge("وضع محلي"); }
     }
 
     async function pushCloud() {
@@ -505,16 +591,11 @@
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
         setSyncBadge("متصل", true);
-      } catch {
-        setSyncBadge("تعذر الرفع");
-      }
+      } catch { setSyncBadge("تعذر الرفع"); }
     }
 
     function connectStream() {
-      if (eventSourceRef) {
-        eventSourceRef.close();
-        eventSourceRef = null;
-      }
+      if (eventSourceRef) { eventSourceRef.close(); eventSourceRef = null; }
       const endpoint = buildEndpoint(state.cloudUrl);
       if (!endpoint || !endpoint.includes("firebaseio.com") || typeof EventSource === "undefined") return;
       try {
@@ -554,17 +635,12 @@
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       const target = document.getElementById(tab);
-      if (target) {
-        target.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      if (target) { target.classList.add("active"); window.scrollTo({ top: 0, behavior: "smooth" }); }
     }
 
-    document.querySelectorAll("nav button").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
-    function compressImage(file, maxSize = 640, quality = 0.74) {
+    function compressImage(file, maxSize = 680, quality = 0.74) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -586,34 +662,28 @@
     }
 
     document.getElementById("loginBtn").addEventListener("click", () => {
-      const val = document.getElementById("passInput").value.trim();
-      if (val === state.passcode) {
+      if (document.getElementById("passInput").value.trim() === state.passcode) {
         isAuthed = true;
-        document.getElementById("loginCard").classList.add("hidden");
-        document.getElementById("adminPanel").classList.remove("hidden");
+        loginCard.classList.add("hidden");
+        adminPanel.classList.remove("hidden");
         fillAdminInputs();
         renderAll();
         toast("تم الدخول إلى بوابة الهيئة");
-      } else {
-        toast("رمز الدخول غير صحيح");
-      }
+      } else toast("رمز الدخول غير صحيح");
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
       isAuthed = false;
-      document.getElementById("adminPanel").classList.add("hidden");
-      document.getElementById("loginCard").classList.remove("hidden");
+      adminPanel.classList.add("hidden");
+      loginCard.classList.remove("hidden");
       renderAll();
     });
 
     function fillAdminInputs() {
       const b = state.branding;
-      cfgTitle.value = b.title;
-      cfgSubtitle.value = b.subtitle;
-      cfgHeroTitle.value = b.heroTitle;
-      cfgHeroDesc.value = b.heroDesc;
-      cfgAbout.value = b.about;
-      cfgMissions.value = b.missions;
+      cfgTitle.value = b.title; cfgSubtitle.value = b.subtitle;
+      cfgHeroTitle.value = b.heroTitle; cfgHeroDesc.value = b.heroDesc;
+      cfgAbout.value = b.about; cfgMissions.value = b.missions;
       logoUrl.value = b.logoDataUrl.startsWith("http") ? b.logoDataUrl : "";
       cfgPasscode.value = state.passcode;
       cfgDbUrl.value = state.cloudUrl;
@@ -622,7 +692,7 @@
     logoUpload.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      state.branding.logoDataUrl = await compressImage(file, 260, 0.82);
+      state.branding.logoDataUrl = await compressImage(file, 280, 0.85);
       toast("تم تحميل الشعار، اضغط حفظ الهوية لتثبيته");
     });
 
@@ -633,7 +703,7 @@
       state.branding.heroDesc = cfgHeroDesc.value.trim() || defaultState.branding.heroDesc;
       state.branding.about = cfgAbout.value.trim();
       state.branding.missions = cfgMissions.value.trim();
-      if (logoUrl.value.trim()) state.branding.logoDataUrl = logoUrl.value.trim();
+      if (logoUrl.value.trim() && isSafeMediaUrl(logoUrl.value.trim())) state.branding.logoDataUrl = logoUrl.value.trim();
       if (cfgPasscode.value.trim()) state.passcode = cfgPasscode.value.trim();
       state.cloudUrl = cfgDbUrl.value.trim();
       saveState(false);
@@ -643,45 +713,25 @@
       toast("تم حفظ الهوية والإعدادات");
     });
 
-    syncNowBtn.addEventListener("click", async () => {
-      await pullCloud();
-      await pushCloud();
-      toast("تمت المزامنة");
-    });
-
-    resetLogoBtn.addEventListener("click", () => {
-      state.branding.logoDataUrl = "";
-      logoUrl.value = "";
-      saveState(true);
-      toast("تمت استعادة الشعار الافتراضي");
-    });
+    syncNowBtn.addEventListener("click", async () => { await pullCloud(); await pushCloud(); toast("تمت المزامنة"); });
+    resetLogoBtn.addEventListener("click", () => { state.branding.logoDataUrl = ""; logoUrl.value = ""; saveState(true); toast("تمت استعادة الشعار الافتراضي"); });
 
     announcementForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      state.announcements.unshift({
-        id: "a_" + Date.now(),
-        title: String(fd.get("title") || "").trim(),
-        body: String(fd.get("body") || "").trim(),
-        date: new Date().toLocaleDateString("ar")
-      });
-      e.target.reset();
-      saveState(true);
-      toast("تم نشر الإعلان");
+      state.announcements.unshift({ id: "a_" + Date.now(), title: String(fd.get("title") || "").trim(), body: String(fd.get("body") || "").trim(), date: new Date().toLocaleDateString("ar") });
+      e.target.reset(); saveState(true); toast("تم نشر الإعلان");
     });
 
     addLostTypeBtn.addEventListener("click", () => {
       const val = newLostType.value.trim();
       if (!val || state.lostTypes.includes(val)) return;
-      state.lostTypes.push(val);
-      newLostType.value = "";
-      saveState(true);
-      toast("تمت إضافة النوع");
+      state.lostTypes.push(val); newLostType.value = ""; saveState(true); toast("تمت إضافة النوع");
     });
 
     lostImageInput.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
-      pendingLostImage = file ? await compressImage(file, 720, 0.72) : "";
+      pendingLostImage = file ? await compressImage(file, 760, 0.75) : "";
     });
 
     lostForm.addEventListener("submit", (e) => {
@@ -696,41 +746,21 @@
         image: pendingLostImage,
         date: new Date().toLocaleDateString("ar")
       });
-      pendingLostImage = "";
-      e.target.reset();
-      saveState(true);
-      toast("تم حفظ بلاغ المفقودات");
+      pendingLostImage = ""; e.target.reset(); saveState(true); toast("تم حفظ بلاغ المفقودات");
     });
 
     problemForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      state.problems.unshift({
-        id: "p_" + Date.now(),
-        title: String(fd.get("title") || "").trim(),
-        details: String(fd.get("details") || "").trim(),
-        contact: String(fd.get("contact") || "").trim(),
-        status: "قيد المراجعة",
-        date: new Date().toLocaleDateString("ar")
-      });
-      e.target.reset();
-      saveState(true);
-      toast("تم إرسال المشكلة");
+      state.problems.unshift({ id: "p_" + Date.now(), title: String(fd.get("title") || "").trim(), details: String(fd.get("details") || "").trim(), contact: String(fd.get("contact") || "").trim(), status: "قيد المراجعة", date: new Date().toLocaleDateString("ar") });
+      e.target.reset(); saveState(true); toast("تم إرسال المشكلة");
     });
 
     suggestionForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      state.suggestions.unshift({
-        id: "s_" + Date.now(),
-        title: String(fd.get("title") || "").trim(),
-        details: String(fd.get("details") || "").trim(),
-        status: "قيد المراجعة",
-        date: new Date().toLocaleDateString("ar")
-      });
-      e.target.reset();
-      saveState(true);
-      toast("تم إرسال الاقتراح");
+      state.suggestions.unshift({ id: "s_" + Date.now(), title: String(fd.get("title") || "").trim(), details: String(fd.get("details") || "").trim(), status: "قيد المراجعة", date: new Date().toLocaleDateString("ar") });
+      e.target.reset(); saveState(true); toast("تم إرسال الاقتراح");
     });
 
     exportBtn.addEventListener("click", () => {
@@ -745,25 +775,16 @@
     importFile.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      try {
-        const data = JSON.parse(await file.text());
-        state = normalizeState(data);
-        saveState(true);
-        fillAdminInputs();
-        toast("تمت استعادة النسخة الاحتياطية");
-      } catch {
-        toast("ملف JSON غير صالح");
-      }
+      try { state = normalizeState(JSON.parse(await file.text())); saveState(true); fillAdminInputs(); toast("تمت استعادة النسخة الاحتياطية"); }
+      catch { toast("ملف JSON غير صالح"); }
     });
 
     lostSearch.addEventListener("input", renderLost);
     lostFilterType.addEventListener("change", renderLost);
-
     lostTypesChips.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-del-type]");
       if (!btn) return;
-      const t = btn.getAttribute("data-del-type");
-      state.lostTypes = state.lostTypes.filter(x => x !== t);
+      state.lostTypes = state.lostTypes.filter(x => x !== btn.getAttribute("data-del-type"));
       saveState(true);
     });
 
@@ -777,17 +798,21 @@
       aboutText.textContent = b.about;
       missionsText.textContent = b.missions;
 
-      brandLogoBox.innerHTML = b.logoDataUrl
+      brandLogoBox.innerHTML = isSafeMediaUrl(b.logoDataUrl)
         ? `<img src="${esc(b.logoDataUrl)}" alt="logo" />`
         : DEFAULT_LOGO_SVG;
 
+      metricsBar.innerHTML = [
+        ["الإعلانات", state.announcements.length],
+        ["المفقودات", state.lostItems.length],
+        ["المشاكل", state.problems.length],
+        ["الاقتراحات", state.suggestions.length]
+      ].map(([label, count]) => `<div class="metric"><strong>${count}</strong><span>${label}</span></div>`).join("");
+
       const annHtml = (list, limit) => (limit ? list.slice(0, limit) : list).map(a => `
-        <div class="card" style="margin-top:10px">
-          <div class="row" style="justify-content:space-between">
-            <strong>${esc(a.title)}</strong>
-            <span class="badge">${esc(a.date)}</span>
-          </div>
-          <p class="muted" style="margin:6px 0 0">${esc(a.body)}</p>
+        <div class="card" style="margin-top:12px">
+          <div class="row" style="justify-content:space-between"><strong>${esc(a.title)}</strong><span class="badge">${esc(a.date)}</span></div>
+          <p class="muted" style="margin:8px 0 0">${esc(a.body)}</p>
           ${isAuthed ? `<div class="item-actions"><button class="btn btn-danger" type="button" onclick="delItem('announcements','${esc(a.id)}')">حذف</button></div>` : ""}
         </div>
       `).join("") || `<p class="muted">لا توجد إعلانات حالياً.</p>`;
@@ -796,12 +821,9 @@
       announcementsList.innerHTML = annHtml(state.announcements);
 
       const renderTickets = (list) => list.map(t => `
-        <div class="card" style="margin-top:10px">
-          <div class="row" style="justify-content:space-between">
-            <strong>${esc(t.title)}</strong>
-            <span class="badge ${t.status === "تم الحل" ? "badge-ok" : ""}">${esc(t.status)}</span>
-          </div>
-          <p class="muted" style="margin:6px 0 0">${esc(t.details)}</p>
+        <div class="card" style="margin-top:12px">
+          <div class="row" style="justify-content:space-between"><strong>${esc(t.title)}</strong><span class="badge ${t.status === "تم الحل" ? "badge-ok" : ""}">${esc(t.status)}</span></div>
+          <p class="muted" style="margin:8px 0 0">${esc(t.details)}</p>
         </div>
       `).join("") || `<p class="muted">لا توجد عناصر بعد.</p>`;
 
@@ -826,20 +848,14 @@
     function renderLost() {
       const q = lostSearch.value.trim().toLowerCase();
       const type = lostFilterType.value;
-      const items = state.lostItems.filter(i =>
-        (!type || i.type === type) &&
-        (!q || (i.title + " " + i.details + " " + i.location).toLowerCase().includes(q))
-      );
+      const items = state.lostItems.filter(i => (!type || i.type === type) && (!q || (i.title + " " + i.details + " " + i.location).toLowerCase().includes(q)));
       lostList.innerHTML = items.map(i => `
         <div class="card">
-          <div class="row" style="justify-content:space-between">
-            <span class="badge">${esc(i.type)}</span>
-            <small class="muted">${esc(i.date)}</small>
-          </div>
-          <h3 style="margin:8px 0 4px">${esc(i.title)}</h3>
+          <div class="row" style="justify-content:space-between"><span class="badge">${esc(i.type)}</span><small class="muted">${esc(i.date)}</small></div>
+          <h3 style="margin:10px 0 4px">${esc(i.title)}</h3>
           <div class="muted">المكان: ${esc(i.location)}</div>
-          <p style="margin:6px 0 0">${esc(i.details)}</p>
-          ${i.image ? `<img class="lost-img" src="${esc(i.image)}" alt="${esc(i.title)}" />` : ""}
+          <p style="margin:8px 0 0">${esc(i.details)}</p>
+          ${isSafeMediaUrl(i.image) ? `<img class="lost-img" src="${esc(i.image)}" alt="${esc(i.title)}" />` : ""}
           ${isAuthed ? `<div class="item-actions"><button class="btn btn-danger" type="button" onclick="delItem('lostItems','${esc(i.id)}')">حذف</button></div>` : ""}
         </div>
       `).join("") || `<div class="card"><p class="muted">لا توجد مفقودات مطابقة.</p></div>`;
@@ -851,12 +867,9 @@
         ...state.suggestions.map(s => ({ ...s, kind: "suggestions", label: "اقتراح" }))
       ];
       adminTickets.innerHTML = rows.map(r => `
-        <div class="card" style="margin-top:10px">
-          <div class="row" style="justify-content:space-between">
-            <strong>[${esc(r.label)}] ${esc(r.title)}</strong>
-            <span class="badge ${r.status === "تم الحل" ? "badge-ok" : ""}">${esc(r.status)}</span>
-          </div>
-          <p class="muted" style="margin:6px 0 0">${esc(r.details)}</p>
+        <div class="card" style="margin-top:12px">
+          <div class="row" style="justify-content:space-between"><strong>[${esc(r.label)}] ${esc(r.title)}</strong><span class="badge ${r.status === "تم الحل" ? "badge-ok" : ""}">${esc(r.status)}</span></div>
+          <p class="muted" style="margin:8px 0 0">${esc(r.details)}</p>
           ${r.contact ? `<div class="muted">التواصل: ${esc(r.contact)}</div>` : ""}
           <div class="item-actions">
             <button class="btn" type="button" onclick="toggleStatus('${r.kind}','${esc(r.id)}')">تبديل الحالة</button>
@@ -866,18 +879,9 @@
       `).join("") || `<p class="muted">لا توجد طلبات للمراجعة.</p>`;
     }
 
-    window.delItem = (col, id) => {
-      state[col] = state[col].filter(x => x.id !== id);
-      saveState(true);
-    };
-    window.toggleStatus = (col, id) => {
-      const item = state[col].find(x => x.id === id);
-      if (item) item.status = item.status === "تم الحل" ? "قيد المراجعة" : "تم الحل";
-      saveState(true);
-    };
-    function esc(s = "") {
-      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
+    window.delItem = (col, id) => { state[col] = state[col].filter(x => x.id !== id); saveState(true); };
+    window.toggleStatus = (col, id) => { const item = state[col].find(x => x.id === id); if (item) item.status = item.status === "تم الحل" ? "قيد المراجعة" : "تم الحل"; saveState(true); };
+    function esc(s = "") { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
 
     renderAll();
     pullCloud().then(() => connectStream());
